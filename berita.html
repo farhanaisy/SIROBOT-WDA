@@ -13,6 +13,10 @@
     <link rel="stylesheet" href="css/kartu.css">
     <link rel="stylesheet" href="css/berita.css">
     <link rel="stylesheet" href="css/animasi.css">
+    <script src="js/komponen/cookies.js"></script>
+    <link rel="stylesheet" href="css/cursor.css">
+    <script src="js/komponen/cursor.js" defer></script>
+    <link rel="icon" type="image/png" href="assets/images/LogoSB.svg">
 </head>
 <body>
     <!-- Navbar: dibuat oleh js/komponen/navbar.js -->
@@ -25,88 +29,40 @@
             <p>Kabar terbaru dari IR 64 Robotics</p>
         </section>
 
-        <!-- Sorotan utama -->
+        <!-- Sorotan utama: kartu dibuat oleh js/berita.js dari js/data.js -->
         <section class="sorotan">
             <h2>Sorotan utama</h2>
             <p>Berita terbaru dan paling penting seputar kegiatan UKM IR64 Robotics.</p>
-            <article>
-                <img src="assets/images/gambar-kartu-berita.svg" alt="Tim UKM Robotika menerima penghargaan Olivia XI 2026">
-                <p><strong>Update Now</strong></p>
-                <h3>Kejuaraan OLIVIA XI 2026: kategori lomba Programmable Logic Controller</h3>
-                <p>Tim UKM Robotika berhasil meraih kejuaraan tingkat nasional Vokasi di Lomba Olivia XI 2026 di Vokasi
-                    UNESA.</p>
-                <a href="detail-berita.html?id=juara-olivia-xi">Baca Selengkapnya</a>
-            </article>
         </section>
 
-        <!-- Daftar berita -->
+        <!-- Daftar berita: kartu dibuat oleh js/berita.js dari js/data.js -->
         <section class="daftar-berita">
             <h2>Daftar Berita & Prestasi</h2>
             <form action="#" method="get">
+                <ul class="pill-list" aria-label="Waktu">
+                    <li><a href="berita.html" class="aktif" data-waktu="semua">Semua</a></li>
+                    <li><a href="berita.html?waktu=sekarang" data-waktu="sekarang">Sekarang</a></li>
+                    <li><a href="berita.html?waktu=dahulu" data-waktu="dahulu">Dahulu</a></li>
+                </ul>
+                <p>
+                    <label for="kategori">Kategori</label>
+                    <select id="kategori" name="kategori">
+                        <option value="">Semua kategori</option>
+                    </select>
+                </p>
+                <p>
+                    <label for="tahun">Pilih tahun</label>
+                    <select id="tahun" name="tahun">
+                        <option value="">Semua tahun</option>
+                    </select>
+                </p>
                 <p>
                     <label for="cari">Cari topik</label>
                     <input type="search" id="cari" name="cari" placeholder="Cari topik disini...">
                 </p>
-                <p>
-                    <label for="kategori">Kategori</label>
-                    <select id="kategori" name="kategori">
-                        <option>Semua Kategori</option>
-                        <option>Prestasi</option>
-                        <option>Kegiatan</option>
-                        <option>Organisasi</option>
-                    </select>
-                    <label for="urutan">Urutkan</label>
-                    <select id="urutan" name="urutan">
-                        <option>Terbaru</option>
-                        <option>Terlama</option>
-                    </select>
-                </p>
             </form>
-
-            <article data-kategori="prestasi" data-urut="0">
-                <img src="assets/images/gambar-kartu-berita.svg" alt="Tim UKM Robotika pada Olivia XI 2026">
-                <h3>Juara Nasional Olivia XI 2026</h3>
-                <p>Prestasi · Vokasi UNESA</p>
-                <p>Kategori Programmable Logic Controller.</p>
-                <a href="detail-berita.html?id=juara-olivia-xi">Baca Selengkapnya</a>
-            </article>
-            <article data-kategori="kegiatan" data-urut="1">
-                <img src="assets/images/WhatsApp Image 2026-11-24 at 09.23.33.jpeg" alt="Foto kegiatan UKM Robotika">
-                <h3>Penyambutan Calon anggota baru</h3>
-                <p>Kegiatan · Divisi Edukasi</p>
-                <p>Baca kabar lengkapnya di halaman detail.</p>
-                <a href="detail-berita.html?id=Penyambutan-Calon">Baca Selengkapnya</a>
-            </article>
-            <article data-kategori="kegiatan" data-urut="2">
-                <img src="assets/images/gambar-kartu-berita.svg" alt="Foto kegiatan UKM Robotika">
-                <h3>Latihan Bersama Line Follower</h3>
-                <p>Kegiatan · Divisi Riset</p>
-                <p>Baca kabar lengkapnya di halaman detail.</p>
-                <a href="detail-berita.html?id=latihan-line-follower">Baca Selengkapnya</a>
-            </article>
-            <article data-kategori="organisasi" data-urut="3">
-                <img src="assets/images/gambar-kartu-berita.svg" alt="Foto kegiatan UKM Robotika">
-                <h3>Pergantian Pengurus UKM Robotika</h3>
-                <p>Organisasi · Pengurus UKM</p>
-                <p>Baca kabar lengkapnya di halaman detail.</p>
-                <a href="detail-berita.html?id=pergantian-pengurus">Baca Selengkapnya</a>
-            </article>
-            <article data-kategori="kegiatan" data-urut="4">
-                <img src="assets/images/gambar-kartu-berita.svg" alt="Foto kegiatan UKM Robotika">
-                <h3>Kunjungan Industri Otomasi</h3>
-                <p>Kegiatan · Divisi Humas</p>
-                <p>Baca kabar lengkapnya di halaman detail.</p>
-                <a href="detail-berita.html?id=kunjungan-industri">Baca Selengkapnya</a>
-            </article>
-            <article data-kategori="prestasi" data-urut="5">
-                <img src="assets/images/gambar-kartu-berita.svg" alt="Foto kegiatan UKM Robotika">
-                <h3>Juara Regional Kontes Robot Jawa Timur</h3>
-                <p>Prestasi · Kontes Robot Regional</p>
-                <p>Baca kabar lengkapnya di halaman detail.</p>
-                <a href="detail-berita.html?id=juara-krsti-regional">Baca Selengkapnya</a>
-            </article>
         </section>
-    
+
     </main>
 
     <!-- Footer: dibuat oleh js/komponen/footer.js -->
@@ -115,6 +71,8 @@
     <script src="js/komponen/navbar.js"></script>
     <script src="js/komponen/footer.js"></script>
     <script src="js/script.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/urut-berita.js"></script>
     <script src="js/berita.js"></script>
 </body>
 </html>
